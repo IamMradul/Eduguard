@@ -16,34 +16,54 @@ export default function HomePage() {
 
   return (
     <main className={`app-shell ${calmMode ? "calm-mode" : ""}`}>
+      <div className="ambient ambient-a" aria-hidden="true" />
+      <div className="ambient ambient-b" aria-hidden="true" />
       <OnboardingModal />
 
-      <header className="hero glass">
-        <div>
-          <p className="eyebrow">EDUGUARD</p>
-          <h1>Financial Clarity, Emotional Stability</h1>
-          <p className="subtitle">
-            Prevent impulsive educational loan decisions with psychology-guided finance tools.
-          </p>
-          {profile && (
-            <p className="welcome">Welcome, {profile.fullName}. Let us make this decision safer.</p>
-          )}
+      <div className="shell-inner">
+        <header className="hero glass">
+          <div>
+            <p className="eyebrow">EDUGUARD</p>
+            <h1>Financial Clarity, Emotional Stability</h1>
+            <p className="subtitle">
+              Prevent impulsive educational loan decisions with psychology-guided finance tools.
+            </p>
+            {profile && (
+              <p className="welcome">Welcome, {profile.fullName}. Let us make this decision safer.</p>
+            )}
+          </div>
+
+          <div className="hero-side">
+            <article className="hero-chip">
+              <span>Guided Flow</span>
+              <strong>Emotion + Finance</strong>
+            </article>
+            <article className="hero-chip">
+              <span>Decision Safety</span>
+              <strong>Pause First Policy</strong>
+            </article>
+          </div>
+        </header>
+
+        <section className="top-grid">
+          <CalmToggle />
+          <PauseButton />
+        </section>
+
+        <div className="section-title-row">
+          <h2>Your Decision Workspace</h2>
+          <p>Professional tools for emotional reflection, affordability checks, and safer commitment timing.</p>
         </div>
-      </header>
 
-      <section className="top-grid">
-        <CalmToggle />
-        <PauseButton />
-      </section>
-
-      <section className="content-grid">
-        <RegretSimulator />
-        <EmotionalMirror />
-        <TherapistChat />
-        <LoanDashboard />
-        <JournalPanel />
-        <ReminderPanel />
-      </section>
+        <section className="content-grid">
+          <RegretSimulator />
+          <EmotionalMirror />
+          <TherapistChat />
+          <LoanDashboard />
+          <JournalPanel />
+          <ReminderPanel />
+        </section>
+      </div>
     </main>
   );
 }
