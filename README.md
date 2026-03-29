@@ -7,7 +7,7 @@ EDUGUARD is an emotionally intelligent educational loan support application that
 - Next.js (App Router) + TypeScript
 - Zustand for state management
 - Recharts for EMI and loan visualizations
-- OpenAI API for emotional analysis and therapist mode
+- Gemini API for emotional analysis and therapist mode
 - Firebase-ready client configuration
 
 ## Key Product Modules
@@ -59,7 +59,7 @@ EDUGUARD is an emotionally intelligent educational loan support application that
 Copy `.env.example` to `.env.local` and set values:
 
 ```bash
-OPENAI_API_KEY=
+GEMINI_API_KEY=
 NEXT_PUBLIC_FIREBASE_API_KEY=
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getOpenAIClient } from "@/lib/openai";
+import { extractJsonObject, generateWithGemini } from "@/lib/gemini";
 
 export async function POST(request: Request) {
   try {
@@ -8,46 +8,29 @@ export async function POST(request: Request) {
       return NextResponse.json({ insight: "Please share a thought first.", tone: "uncertain" }, { status: 400 });
     }
 
-    const client = getOpenAIClient();
-    if (!client) {
+    const geminiPrompt = [
+      "You analyze emotional tone in educational loan decision text.",
+      "Return JSON only with keys: tone and insight.",
+      'tone must be one of: "calm", "uncertain", "anxious".',
+      "insight must be a single sentence under 24 words.",
+      `Text: ${text}`,
+    ].join("\n");
+
+    const raw = await generateWithGemini(geminiPrompt);
+    if (!raw) {
       return NextResponse.json({
         insight: "You may be handling mixed emotions right now. Slow down and compare one lower-stress option.",
         tone: "uncertain",
       });
     }
 
-    const result = await client.responses.create({
-      model: "gpt-4.1-mini",
-      input: [
-        {
-          role: "system",
-          content:
-            "You analyze emotional tone in financial decision text. Return JSON with keys: tone (calm|uncertain|anxious) and insight (single sentence).",
-        },
-        {
-          role: "user",
-          content: text,
-        },
-      ],
-      text: {
-        format: {
-          type: "json_schema",
-          name: "emotion_analysis",
-          strict: true,
-          schema: {
-            type: "object",
-            properties: {
-              tone: { type: "string", enum: ["calm", "uncertain", "anxious"] },
-              insight: { type: "string" },
-            },
-            required: ["tone", "insight"],
-            additionalProperties: false,
-          },
-        },
-      },
-    });
+    const jsonText = extractJsonObject(raw);
+    const payload = jsonText ? JSON.parse(jsonText) : { tone: "uncertain", insight: raw };
 
-    const payload = JSON.parse(result.output_text);
+    if (!["calm", "uncertain", "anxious"].includes(payload.tone)) {
+      payload.tone = "uncertain";
+    }
+
     return NextResponse.json(payload);
   } catch {
     return NextResponse.json(

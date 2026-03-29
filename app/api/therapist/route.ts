@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getOpenAIClient } from "@/lib/openai";
+import { generateWithGemini } from "@/lib/gemini";
 
 interface Msg {
   role: "user" | "assistant";
@@ -14,30 +14,24 @@ export async function POST(request: Request) {
       .map((m) => `${m.role.toUpperCase()}: ${m.text}`)
       .join("\n");
 
-    const client = getOpenAIClient();
-    if (!client) {
+    const prompt = [
+      "You are a calm financial therapist for student loans.",
+      "Be empathetic, non-judgmental, and rational.",
+      "Explain jargon simply and suggest safer alternatives.",
+      "Encourage delayed decisions when emotional pressure is high.",
+      "Keep response under 90 words.",
+      transcript || "USER: I feel pressure about taking an education loan.",
+    ].join("\n");
+
+    const reply = await generateWithGemini(prompt);
+    if (!reply) {
       return NextResponse.json({
         reply:
           "I hear uncertainty. Before proceeding, compare one lower-EMI option and set a 24-hour pause if anxiety is high.",
       });
     }
 
-    const response = await client.responses.create({
-      model: "gpt-4.1-mini",
-      input: [
-        {
-          role: "system",
-          content:
-            "You are a calm financial therapist for student loans. Be empathetic, non-judgmental, and rational. Explain jargon simply. Encourage safer alternatives and delayed decisions when emotional pressure is high. Keep responses under 90 words.",
-        },
-        {
-          role: "user",
-          content: transcript || "I feel pressure about taking an education loan.",
-        },
-      ],
-    });
-
-    return NextResponse.json({ reply: response.output_text });
+    return NextResponse.json({ reply });
   } catch {
     return NextResponse.json({
       reply:
