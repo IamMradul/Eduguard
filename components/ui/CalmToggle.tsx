@@ -19,9 +19,7 @@ export function CalmToggle() {
           {calmMode ? "Disable Calm Mode" : "Enable Calm Mode"}
         </button>
       </div>
-      <p className="muted">
-        Dimmed visuals, slower transitions, fewer distractions, and a focused decision card.
-      </p>
+      <p className="muted">Cleaner screen, softer motion, and fewer distractions while you decide.</p>
       {calmMode && (
         <div className="affirmation-list">
           {affirmations.map((line) => (

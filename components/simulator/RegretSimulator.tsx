@@ -33,7 +33,7 @@ export function RegretSimulator() {
   return (
     <section className="card">
       <h2>Regret Simulator</h2>
-      <p className="muted">Simulate future pressure before signing for debt.</p>
+      <p className="muted">Check monthly impact before you commit.</p>
 
       <div className="grid-2">
         <label>
@@ -54,29 +54,32 @@ export function RegretSimulator() {
         </label>
       </div>
 
-      <div className="stack">
-        <label>
-          Career Scenario
-          <select value={scenario} onChange={(e) => setScenario(e.target.value as Scenario)}>
-            {Object.entries(scenarioMap).map(([value, meta]) => (
-              <option value={value} key={value}>
-                {meta.label}
-              </option>
-            ))}
-          </select>
-        </label>
+      <details className="advanced-panel">
+        <summary>Advanced options</summary>
+        <div className="stack advanced-content">
+          <label>
+            Career Scenario
+            <select value={scenario} onChange={(e) => setScenario(e.target.value as Scenario)}>
+              {Object.entries(scenarioMap).map(([value, meta]) => (
+                <option value={value} key={value}>
+                  {meta.label}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label>
-          Impact Timeline: {timelineYear} year
-          <input
-            type="range"
-            min={1}
-            max={10}
-            value={timelineYear}
-            onChange={(e) => setTimelineYear(Number(e.target.value))}
-          />
-        </label>
-      </div>
+          <label>
+            Impact Timeline: {timelineYear} year
+            <input
+              type="range"
+              min={1}
+              max={10}
+              value={timelineYear}
+              onChange={(e) => setTimelineYear(Number(e.target.value))}
+            />
+          </label>
+        </div>
+      </details>
 
       <div className="sim-output">
         <p>
@@ -86,7 +89,7 @@ export function RegretSimulator() {
           Stress Meter: <strong>{result.stressMeter}/100</strong>
         </p>
         <p>
-          Scenario Income: <strong>INR {Math.round(result.projectedIncome).toLocaleString("en-IN")}</strong>
+          Projected Income: <strong>INR {Math.round(result.projectedIncome).toLocaleString("en-IN")}</strong>
         </p>
         <p className="future-msg">Future You: {result.message}</p>
       </div>

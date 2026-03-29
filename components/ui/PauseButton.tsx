@@ -43,7 +43,7 @@ export function PauseButton() {
   return (
     <section className="card pause-card">
       <div className="card-head">
-        <h2>Emotion Pause Button</h2>
+        <h2>Pause Decision</h2>
         <button
           className={`primary-button ripple ${pauseActive ? "danger" : ""}`}
           onClick={() => {
@@ -51,7 +51,7 @@ export function PauseButton() {
             setPauseActive(!pauseActive);
           }}
         >
-          {pauseActive ? "Resume Decision Flow" : "Pause Decision Now"}
+          {pauseActive ? "Resume" : "Pause Now"}
         </button>
       </div>
 
@@ -59,12 +59,12 @@ export function PauseButton() {
         <div className="pause-flow">
           <BreathingOrb phase={phase} seconds={seconds} />
           <div className="reflective-prompts">
-            <p>Are you feeling pressured by deadlines, peers, or family?</p>
-            <p>Is this decision urgent, or emotionally urgent?</p>
+            <p>Are you feeling pressure from deadlines, peers, or family?</p>
+            <p>Is this truly urgent, or just emotionally urgent?</p>
             <textarea
               value={promptAnswer}
               onChange={(e) => setPromptAnswer(e.target.value)}
-              placeholder="Write a 2-minute reflection before proceeding..."
+              placeholder="Write a quick reflection before continuing..."
             />
           </div>
 
@@ -84,7 +84,7 @@ export function PauseButton() {
           </div>
         </div>
       ) : (
-        <p className="muted">This panic-protection layer is always available before any high-stakes decision.</p>
+        <p className="muted">Use this anytime before accepting a loan decision.</p>
       )}
     </section>
   );

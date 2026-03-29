@@ -50,9 +50,27 @@ export default function HomePage() {
           <PauseButton />
         </section>
 
+        <section className="quick-start glass">
+          <article>
+            <span>Step 1</span>
+            <h3>Pause and Breathe</h3>
+            <p>Use Pause before any major decision to reduce stress-driven choices.</p>
+          </article>
+          <article>
+            <span>Step 2</span>
+            <h3>Check EMI Reality</h3>
+            <p>Run the simulator and verify if monthly payments stay manageable.</p>
+          </article>
+          <article>
+            <span>Step 3</span>
+            <h3>Ask for Guidance</h3>
+            <p>Use Emotional Mirror and Therapist Chat before final commitment.</p>
+          </article>
+        </section>
+
         <div className="section-title-row">
           <h2>Your Decision Workspace</h2>
-          <p>Professional tools for emotional reflection, affordability checks, and safer commitment timing.</p>
+          <p>Simple, guided tools for emotional reflection, affordability checks, and safer timing.</p>
         </div>
 
         <section className="content-grid">

@@ -7,6 +7,11 @@ export function TherapistChat() {
   const { chatbot, addChatMessage } = useEduguardStore();
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false);
+  const quickPrompts = [
+    "Should I delay this loan by 24 hours?",
+    "How much EMI is safe for my income?",
+    "What is a lower-risk alternative?",
+  ];
 
   const sendMessage = async (event: FormEvent) => {
     event.preventDefault();
@@ -42,8 +47,17 @@ export function TherapistChat() {
 
   return (
     <section className="card">
-      <h2>Financial Therapist Mode</h2>
-      <p className="muted">Empathetic, non-judgmental, and practical loan guidance.</p>
+      <h2>Financial Therapist</h2>
+      <p className="muted">Calm, practical guidance before you commit.</p>
+
+      <div className="quick-chip-row">
+        {quickPrompts.map((prompt) => (
+          <button key={prompt} type="button" className="quick-chip" onClick={() => setDraft(prompt)}>
+            {prompt}
+          </button>
+        ))}
+      </div>
+
       <div className="chat-window">
         {chatbot.map((msg, idx) => (
           <div key={`${msg.role}-${idx}`} className={`chat-bubble ${msg.role}`}>
@@ -56,7 +70,7 @@ export function TherapistChat() {
           value={draft}
           rows={3}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="Ask: Should I delay this loan decision if I am uncertain about job placement?"
+          placeholder="Ask your question..."
         />
         <button className="primary-button ripple" disabled={loading}>
           {loading ? "Thinking..." : "Send"}

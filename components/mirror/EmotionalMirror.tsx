@@ -75,16 +75,16 @@ export function EmotionalMirror() {
   return (
     <section className="card">
       <h2>Emotional Mirror</h2>
-      <p className="muted">Express what you are feeling in plain language or voice-to-text.</p>
+      <p className="muted">Write how you feel right now. We will reflect it back clearly.</p>
       <form className="stack" onSubmit={analyze}>
         <textarea
           value={emotionalInput}
           onChange={(e) => setEmotionalInput(e.target.value)}
-          placeholder="Example: I feel pressured to accept this loan because everyone else is moving ahead."
+          placeholder="Example: I feel pressured to accept this loan quickly."
           rows={4}
         />
         <button className="primary-button ripple" disabled={loading || !emotionalInput.trim()}>
-          {loading ? "Analyzing..." : "Analyze My Emotional State"}
+          {loading ? "Analyzing..." : "Analyze Emotion"}
         </button>
       </form>
       <div className={`tone-indicator ${toneClass}`}>
